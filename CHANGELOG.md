@@ -2,6 +2,13 @@
 
 ## unreleased
 
+## 0.0.1 - 2026-11-20
+
+### Changed
+
+* `@s2j/docs-linter` を ^1.0.34に更新
+* `composer.lock` の開発用依存を更新 (phpstan v2.3.7、phpunit v13.4.8、php-code-coverage v14.5.2、sebastian/version v7.1.0)
+
 ## 0.0.1 - 2026-11-07
 
 ### Changed
