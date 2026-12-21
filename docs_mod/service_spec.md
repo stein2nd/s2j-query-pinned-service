@@ -2,11 +2,11 @@
 
 採用・合意前の設計メモとして `docs_mod/` に置き、確定後は `docs/SERVICE_SPEC.md` に移行します。
 
-## 概要
+## 概要 `{@docs_mod_service_spec:s-h001}`
 
 本ドキュメントは、S2J Query Pinned Service の初期設計における、サービス全体の統合の見取り図を定義します。
 
-## 目的
+## 目的 `{@docs_mod_service_spec:s-h002}`
 
 一覧 (Archive の Query Loop 相当) で、指定したコンテンツを先頭にピン留めし、残りを別条件で並べるための組立ロジックです。Similarity Service と同型の Composer ライブラリです。
 
@@ -16,7 +16,7 @@
 
 Query Loop ブロック単体では、先頭固定と残りの独立したソート / フィルターを同時に表現しづらい、というのが出発点です。
 
-## 非目標 (本ライブラリ)
+## 非目標 (本ライブラリ) `{@docs_mod_service_spec:s-h003}`
 
 * `add_action` / `register_post_type` / `WP_Query` の実行。
 * 管理画面 HTML、ブロック登録、REST エンドポイント。
@@ -24,7 +24,7 @@ Query Loop ブロック単体では、先頭固定と残りの独立したソー
 * 公開日 / 更新日の算出 (それは [S2J Content Dates Service](https://github.com/stein2nd/s2j-content-dates-service.git))。
 * SaaS 送信。
 
-## 機能 (プロダクト観点)
+## 機能 (プロダクト観点) `{@docs_mod_service_spec:s-h004}`
 
 * この記事とこの記事を featured としてピン留めしたい、という要求に応える。
 * ピン留め以外は、所定の条件でソート (昇順 / 降順) やフィルターできる。
@@ -34,7 +34,7 @@ Query Loop ブロック単体では、先頭固定と残りの独立したソー
     * チェックを出すと指定したタイプの Archive に、ピン留めの有無のフィルター / ソートを足すか。
     * 可能ならメディアライブラリのコンテンツにも対応する。
 
-## Composer ライブラリの理由
+## Composer ライブラリの理由 `{@docs_mod_service_spec:s-composer}`
 
 要件の見た目は WordPress 機能ですが、層は下記に分かれます。
 
@@ -49,7 +49,7 @@ Query Loop ブロック単体では、先頭固定と残りの独立したソー
 
 kis-core に抱え込まない判断も Content Dates と同じです。横断機能なので S2J 製品として切り出します。
 
-## 本ライブラリの責務
+## 本ライブラリの責務 `{@docs_mod_service_spec:s-h006}`
 
 入力は WP オブジェクトではなく、**ID 列と設定のレコード** です。出力も順序付き ID 列 (と、はみ出したピンの扱い結果) です。
 
@@ -64,7 +64,7 @@ kis-core に抱え込まない判断も Content Dates と同じです。横断�
 
 メディア (`attachment`) も、サービスからはコンテンツタイプの1件です。メディア UI はプラグインです。プラグインは初版から、メディアライブラリにピン留め列を出せます。出すかは、サイトの「出さない / すべてのタイプで出す」と、タイプごとの除外で決まります。本ライブラリは列を知りません。
 
-## ピン留め件数の上限
+## ピン留め件数の上限 `{@docs_mod_service_spec:s-h007}`
 
 同一コンテンツタイプの中でのピン留め上限は、WordPress の「設定 > 表示設定」にある「アーカイブページに表示する最新の投稿数」(`posts_per_page`) の1/2です。端数は切り捨てます。タイプごとに別の数値は持たず、件数の勘定だけをタイプの中で行います。
 
@@ -76,7 +76,7 @@ kis-core に抱え込まない判断も Content Dates と同じです。横断�
 
 > 「アーカイブページに表示する最新の投稿数」は、2以上にしてください。
 
-## プラグインの責務 (境界。詳細はプラグイン仕様)
+## プラグインの責務 (境界。詳細はプラグイン仕様) `{@docs_mod_service_spec:s-h008}`
 
 プラグイン仕様の詳細は [S2J Query Pinned の docs_mod/specs.md](https://github.com/stein2nd/s2j-query-pinned/blob/main/docs_mod/specs.md) です。
 
@@ -113,7 +113,7 @@ kis-core に抱え込まない判断も Content Dates と同じです。横断�
 * 外した数が足りて、新しい1件を足しても N 件以下になるまで、確定は押せません。足りた場合、その一文を消し、確定を押せるようにします。
 * キャンセルすれば、ピンは変えません。
 
-## 設計方針
+## 設計方針 `{@docs_mod_service_spec:s-h009}`
 
 本ライブラリは [kis-wordpress エコシステム仕様](https://github.com/stein2nd/kis-wordpress/blob/main/docs_mod/specs.md) と同じく、FOP + Clean Coding を基本とします。Clean Architecture の定型分割は採用しません。
 
@@ -125,7 +125,7 @@ kis-core に抱え込まない判断も Content Dates と同じです。横断�
 | 内側はビジネスルール | 結合、上限、ページングはフレームワーク非依存 |
 | 外側は詳細 | プラグインが WP と本ライブラリの間を翻訳する |
 
-## 関連リポジトリ
+## 関連リポジトリ `{@docs_mod_service_spec:s-h010}`
 
 呼び出し側の正は **S2J Query Pinned** です。kis-core は本機能の本体にせず、必要なら当該プラグインを有効化 (または require) します。
 
@@ -137,7 +137,7 @@ kis-core に抱え込まない判断も Content Dates と同じです。横断�
 | [kis-wordpress](https://github.com/stein2nd/kis-wordpress.git) | モノレポ | サイト専用プラグイン群。ピン機能は kis-core に抱え込まない |
 | [kis2026_base](https://github.com/stein2nd/kis2026_base.git) | テーマ | 見た目。一覧の正はプラグイン + 本ライブラリ |
 
-## 実装順 (KIS エコシステムとの関係)
+## 実装順 (KIS エコシステムとの関係) `{@docs_mod_service_spec:s-kis}`
 
 1. 本 repo でスケルトンと純関数の初版 (PHPUnit で WP なし)。
 2. S2J Query Pinned プラグインが Composer で require し、テーブル UI とクエリーをつなぐ。
@@ -145,7 +145,7 @@ kis-core に抱え込まない判断も Content Dates と同じです。横断�
 4. KIS サイトでは当該プラグインを有効化し、kis-news 等と共用する。
 5. 旧案の `packages/query-pinned-service/` 仮置きは、本 repo に寄せる (モノレポ仕様の更新は kis-wordpress 側)。
 
-## 決定
+## 決定 `{@docs_mod_service_spec:s-h012}`
 
 * 新規に登録されたコンテンツタイプのデフォルトは off とする。未保存 (`null`) は off として読む。Content Dates と同じ。
 * 一覧ごとの別ピンセットは持たない。タイプが off なら個別コンテンツも off。タイプが on でピン留め総数が上限未満の間は、個別コンテンツの on/off に従う。
@@ -153,7 +153,7 @@ kis-core に抱え込まない判断も Content Dates と同じです。横断�
 * 同一コンテンツタイプのピン留め上限は、「設定 > 表示設定」の「アーカイブページに表示する最新の投稿数」の1/2 (端数切り捨て) とする。固定の初期値3と、ライブラリ定数またはプラグイン設定の最大値としてのハード上限は持たない。プラグインの設定画面に、「2以上にしてください」という注意を常時出す。
 * 上限を超えるピン操作は、その時点で弾く。日付順の切り詰めはしない。ダイアログで外すピンを選ばせ、足りない件数を確定ボタンのそばに出す。
 
-## 改訂履歴
+## 改訂履歴 `{@docs_mod_service_spec:s-h013}`
 
 | 日付 | 内容 |
 | --- | --- |

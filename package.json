@@ -19,6 +19,9 @@
     "main": "",
     "scripts": {
         "lint:docs": "s2j-docs-linter ./README.md ./CHANGELOG.md ./docs/**/*.md ./docs_mod/**/*.md",
+        "docs:heading-tags": "python3 scripts/apply-heading-tags.py",
+        "version:check:lock": "node ./scripts/sync-package-lock-version.mjs --check",
+        "version:sync:lock": "node ./scripts/sync-package-lock-version.mjs",
         "lint:php": "composer lint:php",
         "phpstan": "composer phpstan",
         "phpcs": "composer phpcs",
@@ -27,7 +30,7 @@
         "pretest:lint:php": "composer install --no-interaction --prefer-dist"
     },
     "devDependencies": {
-        "@s2j/docs-linter": "^1.0.34"
+        "@s2j/docs-linter": "^1.0.41"
     },
     "allowScripts": {
         "@s2j/docs-linter": true,

@@ -2,6 +2,22 @@
 
 ## unreleased
 
+## 0.0.1 - 2026-12-21
+
+### Added
+
+* `.cursor/rules/japanese-locale.mdc`: Cursor エージェント向け日本語ロケールルール (中国語・簡体字語彙の混入防止。README、`docs/**`、CHANGELOG 等)
+* `scripts/sync-package-lock-version.mjs` と npm `version:sync:lock` / `version:check:lock`: `package.json` の `version` を `package-lock.json` のルートバージョンに同期 (`--check` で差分のみ検証)
+* `scripts/apply-heading-tags.py` と npm `docs:heading-tags`: `docs_mod/**`・`docs/**` の ATX 見出しに `{@<doc>:s…}` 形式のタグを付与 (`CHANGELOG.md` は対象外。コードブロック内、各ファイル先頭見出しも対象外)
+
+### Changed
+
+* **repo**: `.gitignore`: ローカル向け `*.code-workspace` を除外し、共有 `.cursor/rules/**` を追跡対象に含める
+* **dev**: `@s2j/docs-linter` ^1.0.41、`package-lock.json` 更新 (公開 API、`src/` 変更なし)
+* `composer.lock` の開発用依存を更新 (phpstan v2.4.0、phpunit v13.5.4、php-code-coverage v14.6.4、nikic/php-parser v5.10.0)
+* `phpstan.neon` と `tests/bootstrap.php` を追加し、実装前でも `lint:php` が通るようにする
+* `docs_mod/**` の見出しに安定タグを付与 (`docs:heading-tags`)
+
 ## 0.0.1 - 2026-11-20
 
 ### Changed
